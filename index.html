@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Scuderia Time — 3D Watch</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #030303;
+    color: white;
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+nav {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 80px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    z-index: 100;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.8),
+            transparent
+        );
+}
+
+.logo {
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #e10600;
+}
+
+nav ul {
+
+    display: flex;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e10600;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    height: 100vh;
+
+    min-height: 700px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    padding-left: 8%;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 75% 50%,
+            rgba(225,0,0,.15),
+            transparent 35%
+        ),
+
+        #030303;
+}
+
+.hero-content {
+
+    width: 43%;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.kicker {
+
+    color: #e10600;
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+
+    font-size:
+        clamp(50px, 7vw, 105px);
+
+    line-height: .88;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: #e10600;
+}
+
+.hero p {
+
+    max-width: 470px;
+
+    margin-top: 30px;
+
+    color: #999;
+
+    line-height: 1.7;
+
+    font-size: 16px;
+}
+
+.button {
+
+    display: inline-block;
+
+    margin-top: 30px;
+
+    padding: 16px 28px;
+
+    background: #e10600;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.button:hover {
+
+    background: white;
+
+    color: black;
+}
+
+
+/* HERO CANVAS */
+
+#heroCanvas {
+
+    position: absolute;
+
+    right: 0;
+
+    top: 0;
+
+    width: 65%;
+
+    height: 100%;
+
+    z-index: 2;
+}
+
+
+/* SCROLL */
+
+.scroll-indicator {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    text-align: center;
+}
+
+.scroll-indicator div {
+
+    margin-top: 10px;
+
+    color: #e10600;
+
+    font-size: 22px;
+}
+
+
+/* =====================================================
+   EXPLODED WATCH SECTION
+===================================================== */
+
+.engineering {
+
+    position: relative;
+
+    height: 250vh;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #170000,
+            #030303 55%
+        );
+}
+
+
+/*
+   IMPORTANT:
+
+   The canvas is sticky.
+
+   This means the watch stays on screen
+   while the user scrolls through this
+   entire section.
+*/
+
+.engineering-stage {
+
+    position: sticky;
+
+    top: 0;
+
+    height: 100vh;
+
+    width: 100%;
+
+    overflow: hidden;
+}
+
+
+#explodeCanvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+}
+
+
+/* TEXT */
+
+.engineering-info {
+
+    position: absolute;
+
+    left: 8%;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 300px;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+.engineering-info small {
+
+    color: #e10600;
+
+    letter-spacing: 5px;
+
+    font-size: 11px;
+}
+
+.engineering-info h2 {
+
+    margin-top: 15px;
+
+    font-size:
+        clamp(42px, 5vw, 75px);
+
+    line-height: .9;
+
+    text-transform: uppercase;
+}
+
+.engineering-info h2 span {
+
+    color: #e10600;
+}
+
+.engineering-info p {
+
+    margin-top: 25px;
+
+    color: #888;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+}
+
+
+/* PROGRESS */
+
+.progress {
+
+    position: absolute;
+
+    left: 8%;
+
+    bottom: 10%;
+
+    width: 150px;
+
+    height: 2px;
+
+    background: #333;
+
+    z-index: 20;
+}
+
+.progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #e10600;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.features {
+
+    min-height: 80vh;
+
+    padding: 120px 8%;
+
+    background: #070707;
+}
+
+.features-title {
+
+    font-size:
+        clamp(45px, 6vw, 80px);
+
+    text-transform: uppercase;
+
+    margin-bottom: 70px;
+}
+
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 25px;
+}
+
+.feature {
+
+    border-top: 1px solid #333;
+
+    padding-top: 25px;
+}
+
+.feature-number {
+
+    color: #e10600;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+.feature h3 {
+
+    margin-top: 20px;
+
+    font-size: 18px;
+}
+
+.feature p {
+
+    margin-top: 15px;
+
+    color: #777;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    padding: 60px 8%;
+
+    border-top: 1px solid #222;
+
+    text-align: center;
+
+    color: #555;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(max-width: 1000px) {
+
+    .hero-content {
+
+        width: 48%;
+    }
+
+    #heroCanvas {
+
+        width: 60%;
+    }
+
+    .engineering-info {
+
+        left: 5%;
+
+        width: 250px;
+    }
+
+    .feature-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width: 700px) {
+
+    nav {
+
+        height: 65px;
+
+        padding: 0 6%;
+    }
+
+    .logo {
+
+        font-size: 19px;
+    }
+
+    nav ul {
+
+        display: none;
+    }
+
+
+    /* HERO */
+
+    .hero {
+
+        min-height: 850px;
+
+        height: 100svh;
+
+        display: block;
+
+        padding:
+            110px 7% 0;
+    }
+
+    .hero-content {
+
+        width: 100%;
+
+        position: relative;
+
+        z-index: 10;
+    }
+
+    .hero h1 {
+
+        font-size:
+            clamp(43px, 13vw, 65px);
+    }
+
+    .hero p {
+
+        font-size: 14px;
+
+        max-width: 350px;
+
+        margin-top: 20px;
+    }
+
+    .button {
+
+        margin-top: 20px;
+
+        padding: 14px 20px;
+    }
+
+    #heroCanvas {
+
+        width: 100%;
+
+        height: 58%;
+
+        top: 42%;
+
+        right: 0;
+    }
+
+
+    /* ENGINEERING */
+
+    .engineering {
+
+        height: 300vh;
+    }
+
+    .engineering-stage {
+
+        height: 100svh;
+    }
+
+    .engineering-info {
+
+        left: 7%;
+
+        top: 12%;
+
+        transform: none;
+
+        width: 85%;
+    }
+
+    .engineering-info h2 {
+
+        font-size: 43px;
+    }
+
+    .engineering-info p {
+
+        max-width: 330px;
+
+        font-size: 13px;
+
+        margin-top: 15px;
+    }
+
+    #explodeCanvas {
+
+        height: 100%;
+    }
+
+    .progress {
+
+        left: 7%;
+
+        bottom: 8%;
+
+        width: 100px;
+    }
+
+
+    /* FEATURES */
+
+    .features {
+
+        padding:
+            80px 7%;
+    }
+
+    .features-title {
+
+        margin-bottom: 45px;
+    }
+
+    .feature-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAV
+===================================================== -->
+
+<nav>
+
+    <div class="logo">
+        <span>F</span>ERRARI
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="#">
+                HOME
+            </a>
+        </li>
+
+        <li>
+            <a href="#engineering">
+                ENGINEERING
+            </a>
+        </li>
+
+        <li>
+            <a href="#features">
+                FEATURES
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="kicker">
+            SCUDERIA TIMEPIECE
+        </div>
+
+        <h1>
+
+            TIME<br>
+
+            <span>ENGINEERED</span><br>
+
+            FOR SPEED
+
+        </h1>
+
+        <p>
+
+            A performance chronograph inspired
+            by Italian racing and precision
+            mechanical engineering.
+
+        </p>
+
+        <a
+            class="button"
+            href="#engineering"
+        >
+            DISCOVER THE ENGINEERING →
+        </a>
+
+    </div>
+
+
+    <div id="heroCanvas"></div>
+
+
+    <div class="scroll-indicator">
+
+        SCROLL
+
+        <div>↓</div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ENGINEERING
+===================================================== -->
+
+<section
+    class="engineering"
+    id="engineering"
+>
+
+    <div class="engineering-stage">
+
+
+        <div class="engineering-info">
+
+            <small>
+                ENGINEERED IN DETAIL
+            </small>
+
+            <h2>
+
+                EVERY<br>
+
+                <span>COMPONENT.</span>
+
+            </h2>
+
+            <p>
+
+                Keep scrolling to reveal
+                the architecture hidden
+                inside the timepiece.
+
+            </p>
+
+        </div>
+
+
+        <div id="explodeCanvas"></div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section
+    class="features"
+    id="features"
+>
+
+    <h2 class="features-title">
+        BUILT TO PERFORM.
+    </h2>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                01
+            </div>
+
+            <h3>
+                RACING DNA
+            </h3>
+
+            <p>
+                Designed around the
+                visual language of
+                high-performance racing.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                02
+            </div>
+
+            <h3>
+                CHRONOGRAPH
+            </h3>
+
+            <p>
+                A mechanical chronograph
+                architecture inspired by
+                motorsport instruments.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                03
+            </div>
+
+            <h3>
+                SAPPHIRE GLASS
+            </h3>
+
+            <p>
+                Transparent crystal reveals
+                the precision details beneath
+                the dial.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-number">
+                04
+            </div>
+
+            <h3>
+                PERFORMANCE CASE
+            </h3>
+
+            <p>
+                Brushed and polished surfaces
+                create a technical,
+                motorsport-inspired finish.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    SCUDERIA TIME — CONCEPT WEBSITE
+
+</footer>
+
+
+
+<!-- =====================================================
+     THREE.JS
+===================================================== -->
+
+<script type="module">
+
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+
+/* =====================================================
+   COMMON MATERIALS
+===================================================== */
+
+const blackMetal =
+new THREE.MeshStandardMaterial({
+
+    color: 0x111111,
+
+    metalness: .95,
+
+    roughness: .18
+
+});
+
+
+const darkMetal =
+new THREE.MeshStandardMaterial({
+
+    color: 0x292929,
+
+    metalness: 1,
+
+    roughness: .22
+
+});
+
+
+const redMetal =
+new THREE.MeshStandardMaterial({
+
+    color: 0xd90000,
+
+    metalness: .8,
+
+    roughness: .22
+
+});
+
+
+const whiteMetal =
+new THREE.MeshStandardMaterial({
+
+    color: 0xffffff,
+
+    metalness: .8,
+
+    roughness: .2
+
+});
+
+
+const goldMetal =
+new THREE.MeshStandardMaterial({
+
+    color: 0xb88a28,
+
+    metalness: 1,
+
+    roughness: .2
+
+});
+
+
+const dialMaterial =
+new THREE.MeshStandardMaterial({
+
+    color: 0x050505,
+
+    metalness: .5,
+
+    roughness: .3
+
+});
+
+
+const glassMaterial =
+new THREE.MeshPhysicalMaterial({
+
+    color: 0x9bbbd0,
+
+    transparent: true,
+
+    opacity: .28,
+
+    roughness: .05,
+
+    metalness: .1,
+
+    transmission: .2
+
+});
+
+
+/* =====================================================
+   WATCH CREATION
+===================================================== */
+
+
+/*
+   Every part gets:
+
+   assembled = normal position
+
+   exploded = position after scrolling
+*/
+
+
+function addPart(
+    group,
+    geometry,
+    material,
+    assembled,
+    exploded
+) {
+
+    const mesh =
+    new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    mesh.position.copy(
+        assembled
+    );
+
+    group.add(mesh);
+
+    mesh.userData.assembled =
+        assembled.clone();
+
+    mesh.userData.exploded =
+        exploded.clone();
+
+    return mesh;
+}
+
+
+
+function createWatch() {
+
+    const watch =
+    new THREE.Group();
+
+
+    /* ================================================
+       MAIN CASE
+    ================================================ */
+
+    addPart(
+
+        watch,
+
+        new THREE.CylinderGeometry(
+            2.15,
+            2.15,
+            .65,
+            64
+        ),
+
+        blackMetal,
+
+        new THREE.Vector3(
+            0, 0, 0
+        ),
+
+        new THREE.Vector3(
+            0, 0, -1.2
+        )
+
+    ).rotation.x =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       CASE RED RING
+    ================================================ */
+
+    const caseRing =
+    addPart(
+
+        watch,
+
+        new THREE.TorusGeometry(
+            2.05,
+            .08,
+            20,
+            64
+        ),
+
+        redMetal,
+
+        new THREE.Vector3(
+            0, 0, .34
+        ),
+
+        new THREE.Vector3(
+            0, 0, -0.3
+        )
+
+    );
+
+    caseRing.rotation.x =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       BEZEL
+    ================================================ */
+
+    const bezel =
+    addPart(
+
+        watch,
+
+        new THREE.TorusGeometry(
+            1.88,
+            .18,
+            24,
+            64
+        ),
+
+        darkMetal,
+
+        new THREE.Vector3(
+            0, 0, .42
+        ),
+
+        new THREE.Vector3(
+            -2.4, 0, .4
+        )
+
+    );
+
+    bezel.rotation.x =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       GLASS
+    ================================================ */
+
+    const glass =
+    addPart(
+
+        watch,
+
+        new THREE.CylinderGeometry(
+            1.72,
+            1.72,
+            .07,
+            64
+        ),
+
+        glassMaterial,
+
+        new THREE.Vector3(
+            0, 0, .57
+        ),
+
+        new THREE.Vector3(
+            -3.1, 0, 1
+        )
+
+    );
+
+    glass.rotation.x =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       DIAL
+    ================================================ */
+
+    const dial =
+    addPart(
+
+        watch,
+
+        new THREE.CylinderGeometry(
+            1.68,
+            1.68,
+            .10,
+            64
+        ),
+
+        dialMaterial,
+
+        new THREE.Vector3(
+            0, 0, .48
+        ),
+
+        new THREE.Vector3(
+            -1.9, 0, .8
+        )
+
+    );
+
+    dial.rotation.x =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       HOUR MARKERS
+    ================================================ */
+
+    for (
+        let i = 0;
+        i < 12;
+        i++
+    ) {
+
+        const angle =
+            i / 12 *
+            Math.PI * 2;
+
+        const radius =
+            1.38;
+
+        const marker =
+        addPart(
+
+            watch,
+
+            new THREE.BoxGeometry(
+                .07,
+                .22,
+                .05
+            ),
+
+            i === 0 ||
+            i === 6
+                ? redMetal
+                : whiteMetal,
+
+            new THREE.Vector3(
+                Math.sin(angle) * radius,
+                Math.cos(angle) * radius,
+                .58
+            ),
+
+            new THREE.Vector3(
+                Math.sin(angle) * radius * 2,
+                Math.cos(angle) * radius * 2,
+                .8
+            )
+
+        );
+
+        marker.rotation.z =
+            -angle;
+
+    }
+
+
+
+    /* ================================================
+       SUB DIALS
+    ================================================ */
+
+    const subDialPositions = [
+
+        [-.62, .55],
+
+        [.62, .55],
+
+        [0, -.62]
+
+    ];
+
+
+    subDialPositions.forEach(
+        (position, index) => {
+
+            const sub =
+            addPart(
+
+                watch,
+
+                new THREE.CylinderGeometry(
+                    .35,
+                    .35,
+                    .07,
+                    40
+                ),
+
+                darkMetal,
+
+                new THREE.Vector3(
+                    position[0],
+                    position[1],
+                    .61
+                ),
+
+                new THREE.Vector3(
+                    position[0] * 2.5,
+                    position[1] * 2.5,
+                    1.2
+                )
+
+            );
+
+            sub.rotation.x =
+                Math.PI / 2;
+
+        }
+    );
+
+
+
+    /* ================================================
+       CENTER HUB
+    ================================================ */
+
+    addPart(
+
+        watch,
+
+        new THREE.CylinderGeometry(
+            .14,
+            .14,
+            .10,
+            32
+        ),
+
+        redMetal,
+
+        new THREE.Vector3(
+            0, 0, .72
+        ),
+
+        new THREE.Vector3(
+            0, 0, 2
+        )
+
+    ).rotation.x =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       WATCH HANDS
+    ================================================ */
+
+    function hand(
+        length,
+        width,
+        angle,
+        material
+    ) {
+
+        const h =
+        addPart(
+
+            watch,
+
+            new THREE.BoxGeometry(
+                width,
+                length,
+                .035
+            ),
+
+            material,
+
+            new THREE.Vector3(
+                0,
+                0,
+                .75
+            ),
+
+            new THREE.Vector3(
+                0,
+                0,
+                1.8
+            )
+
+        );
+
+        h.rotation.z =
+            angle;
+
+    }
+
+
+    hand(
+        1.25,
+        .055,
+        -.7,
+        whiteMetal
+    );
+
+
+    hand(
+        1.5,
+        .035,
+        1.8,
+        redMetal
+    );
+
+
+
+    /* ================================================
+       CROWN
+    ================================================ */
+
+    const crown =
+    addPart(
+
+        watch,
+
+        new THREE.CylinderGeometry(
+            .22,
+            .22,
+            .35,
+            32
+        ),
+
+        redMetal,
+
+        new THREE.Vector3(
+            2.25,
+            0,
+            0
+        ),
+
+        new THREE.Vector3(
+            3.4,
+            0,
+            0
+        )
+
+    );
+
+    crown.rotation.z =
+        Math.PI / 2;
+
+
+
+    /* ================================================
+       CHRONOGRAPH PUSHERS
+    ================================================ */
+
+    for (
+        let i = 0;
+        i < 2;
+        i++
+    ) {
+
+        const pusher =
+        addPart(
+
+            watch,
+
+            new THREE.CylinderGeometry(
+                .12,
+                .12,
+                .45,
+                24
+            ),
+
+            darkMetal,
+
+            new THREE.Vector3(
+                2.2,
+                i === 0
+                    ? .55
+                    : -.55,
+                .05
+            ),
+
+            new THREE.Vector3(
+                3.2,
+                i === 0
+                    ? 1.3
+                    : -1.3,
+                .3
+            )
+
+        );
+
+        pusher.rotation.z =
+            Math.PI / 2;
+
+    }
+
+
+
+    /* ================================================
+       STRAPS
+    ================================================ */
+
+    addPart(
+
+        watch,
+
+        new THREE.BoxGeometry(
+            1.15,
+            2.1,
+            .35
+        ),
+
+        blackMetal,
+
+        new THREE.Vector3(
+            0,
+            2.0,
+            -.05
+        ),
+
+        new THREE.Vector3(
+            0,
+            3.5,
+            -.5
+        )
+
+    );
+
+
+    addPart(
+
+        watch,
+
+        new THREE.BoxGeometry(
+            1.15,
+            2.1,
+            .35
+        ),
+
+        blackMetal,
+
+        new THREE.Vector3(
+            0,
+            -2.0,
+            -.05
+        ),
+
+        new THREE.Vector3(
+            0,
+            -3.5,
+            -.5
+        )
+
+    );
+
+
+
+    /* ================================================
+       STRAP RED LINES
+    ================================================ */
+
+    addPart(
+
+        watch,
+
+        new THREE.BoxGeometry(
+            .05,
+            2.0,
+            .02
+        ),
+
+        redMetal,
+
+        new THREE.Vector3(
+            -.25,
+            2,
+            .2
+        ),
+
+        new THREE.Vector3(
+            -.25,
+            3.5,
+            0
+        )
+
+    );
+
+
+    addPart(
+
+        watch,
+
+        new THREE.BoxGeometry(
+            .05,
+            2.0,
+            .02
+        ),
+
+        redMetal,
+
+        new THREE.Vector3(
+            .25,
+            -2,
+            .2
+        ),
+
+        new THREE.Vector3(
+            .25,
+            -3.5,
+            0
+        )
+
+    );
+
+
+    return watch;
+
+}
+
+
+/* =====================================================
+   HERO SCENE
+===================================================== */
+
+const heroContainer =
+document.getElementById(
+    "heroCanvas"
+);
+
+const heroScene =
+new THREE.Scene();
+
+
+const heroCamera =
+new THREE.PerspectiveCamera(
+    40,
+    heroContainer.clientWidth /
+    heroContainer.clientHeight,
+    .1,
+    100
+);
+
+heroCamera.position.z = 7;
+
+
+const heroRenderer =
+new THREE.WebGLRenderer({
+
+    antialias: true,
+
+    alpha: true
+
+});
+
+heroRenderer.setPixelRatio(
+    Math.min(
+        window.devicePixelRatio,
+        2
+    )
+);
+
+heroRenderer.setSize(
+    heroContainer.clientWidth,
+    heroContainer.clientHeight
+);
+
+heroContainer.appendChild(
+    heroRenderer.domElement
+);
+
+
+/* LIGHTS */
+
+heroScene.add(
+    new THREE.AmbientLight(
+        0xffffff,
+        .7
+    )
+);
+
+
+const heroLight =
+new THREE.DirectionalLight(
+    0xffffff,
+    5
+);
+
+heroLight.position.set(
+    5,
+    5,
+    5
+);
+
+heroScene.add(heroLight);
+
+
+const heroRed =
+new THREE.PointLight(
+    0xff0000,
+    15,
+    15
+);
+
+heroRed.position.set(
+    3,
+    0,
+    4
+);
+
+heroScene.add(heroRed);
+
+
+/* WATCH */
+
+const heroWatch =
+createWatch();
+
+heroScene.add(
+    heroWatch
+);
+
+heroWatch.scale.set(
+    1.05,
+    1.05,
+    1.05
+);
+
+heroWatch.rotation.x =
+.15;
+
+heroWatch.rotation.y =
+-.35;
+
+
+/* MOUSE */
+
+let mouseX = 0;
+let mouseY = 0;
+
+window.addEventListener(
+    "mousemove",
+    event => {
+
+        mouseX =
+            event.clientX /
+            window.innerWidth -
+            .5;
+
+        mouseY =
+            event.clientY /
+            window.innerHeight -
+            .5;
+
+    }
+);
+
+
+/* HERO ANIMATION */
+
+function heroAnimation() {
+
+    requestAnimationFrame(
+        heroAnimation
+    );
+
+    heroWatch.rotation.y +=
+        (
+            -mouseX * .8 -
+            heroWatch.rotation.y
+        ) * .035;
+
+    heroWatch.rotation.x +=
+        (
+            mouseY * .3 -
+            heroWatch.rotation.x
+        ) * .035;
+
+    heroRenderer.render(
+        heroScene,
+        heroCamera
+    );
+
+}
+
+heroAnimation();
+
+
+
+/* =====================================================
+   EXPLODED SCENE
+===================================================== */
+
+const explodeContainer =
+document.getElementById(
+    "explodeCanvas"
+);
+
+
+const explodeScene =
+new THREE.Scene();
+
+
+const explodeCamera =
+new THREE.PerspectiveCamera(
+    42,
+    window.innerWidth /
+    window.innerHeight,
+    .1,
+    100
+);
+
+explodeCamera.position.z =
+    9;
+
+
+const explodeRenderer =
+new THREE.WebGLRenderer({
+
+    antialias: true,
+
+    alpha: true
+
+});
+
+explodeRenderer.setPixelRatio(
+    Math.min(
+        window.devicePixelRatio,
+        2
+    )
+);
+
+explodeRenderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
+
+explodeContainer.appendChild(
+    explodeRenderer.domElement
+);
+
+
+/* LIGHTING */
+
+explodeScene.add(
+    new THREE.AmbientLight(
+        0xffffff,
+        .75
+    )
+);
+
+
+const explodeLight =
+new THREE.DirectionalLight(
+    0xffffff,
+    6
+);
+
+explodeLight.position.set(
+    5,
+    5,
+    5
+);
+
+explodeScene.add(
+    explodeLight
+);
+
+
+const explodeRedLight =
+new THREE.PointLight(
+    0xff0000,
+    20,
+    20
+);
+
+explodeRedLight.position.set(
+    4,
+    1,
+    5
+);
+
+explodeScene.add(
+    explodeRedLight
+);
+
+
+/* WATCH */
+
+const explodedWatch =
+createWatch();
+
+explodeScene.add(
+    explodedWatch
+);
+
+
+/* Scale */
+
+let watchScale = 1;
+
+function updateWatchScale() {
+
+    if (
+        window.innerWidth < 700
+    ) {
+
+        watchScale = .65;
+
+    } else if (
+        window.innerWidth < 1100
+    ) {
+
+        watchScale = .82;
+
+    } else {
+
+        watchScale = 1;
+
+    }
+
+    explodedWatch.scale.set(
+        watchScale,
+        watchScale,
+        watchScale
+    );
+
+}
+
+updateWatchScale();
+
+
+
+/* =====================================================
+   SCROLL PROGRESS
+===================================================== */
+
+const progressBar =
+document.getElementById(
+    "progressBar"
+);
+
+
+let targetProgress = 0;
+
+let currentProgress = 0;
+
+
+function calculateScroll() {
+
+    const section =
+        document.querySelector(
+            ".engineering"
+        );
+
+    const rect =
+        section.getBoundingClientRect();
+
+
+    /*
+       Scroll distance through
+       engineering section.
+
+       0 = beginning
+       1 = end
+    */
+
+    const scrollable =
+        section.offsetHeight -
+        window.innerHeight;
+
+
+    targetProgress =
+        -rect.top /
+        scrollable;
+
+
+    targetProgress =
+        Math.max(
+            0,
+            Math.min(
+                1,
+                targetProgress
+            )
+        );
+
+
+    progressBar.style.width =
+        (
+            targetProgress * 100
+        ) + "%";
+
+}
+
+
+window.addEventListener(
+    "scroll",
+    calculateScroll
+);
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+function explodeAnimation() {
+
+    requestAnimationFrame(
+        explodeAnimation
+    );
+
+
+    /*
+       Smooth scrolling
+    */
+
+    currentProgress +=
+        (
+            targetProgress -
+            currentProgress
+        ) * .08;
+
+
+    /*
+       Move every component
+    */
+
+    explodedWatch.children.forEach(
+        part => {
+
+            if (
+                !part.userData.assembled
+            ) {
+                return;
+            }
+
+
+            const assembled =
+                part.userData.assembled;
+
+            const exploded =
+                part.userData.exploded;
+
+
+            const position =
+                new THREE.Vector3();
+
+
+            position.lerpVectors(
+                assembled,
+                exploded,
+                currentProgress
+            );
+
+
+            part.position.lerp(
+                position,
+                .15
+            );
+
+        }
+    );
+
+
+    /*
+       Slight rotation while
+       exploding
+    */
+
+    explodedWatch.rotation.y =
+        currentProgress *
+        .35;
+
+
+    explodedWatch.rotation.x =
+        .08 +
+        currentProgress *
+        .15;
+
+
+    /*
+       Camera moves slightly away
+       so exploded parts remain visible
+    */
+
+    const mobile =
+        window.innerWidth < 700;
+
+
+    const targetZ =
+        mobile
+            ? 8.5 +
+              currentProgress * 2
+            : 8 +
+              currentProgress * 2.2;
+
+
+    explodeCamera.position.z +=
+        (
+            targetZ -
+            explodeCamera.position.z
+        ) * .05;
+
+
+    explodeRenderer.render(
+        explodeScene,
+        explodeCamera
+    );
+
+}
+
+explodeAnimation();
+
+
+
+/* =====================================================
+   RESIZE
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+
+        /* HERO */
+
+        heroCamera.aspect =
+            heroContainer.clientWidth /
+            heroContainer.clientHeight;
+
+        heroCamera.updateProjectionMatrix();
+
+
+        heroRenderer.setSize(
+            heroContainer.clientWidth,
+            heroContainer.clientHeight
+        );
+
+
+        /* EXPLODED */
+
+        explodeCamera.aspect =
+            window.innerWidth /
+            window.innerHeight;
+
+        explodeCamera.updateProjectionMatrix();
+
+
+        explodeRenderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+
+
+        updateWatchScale();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
